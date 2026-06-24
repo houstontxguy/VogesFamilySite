@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio | Voges Family LLC</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #0a0e1a;
+      color: #e6edf3;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background-color: rgba(10, 14, 26, 0.95);
+      border-bottom: 1px solid #1e2a3a;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #4fc3f7, #ffd54f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: #e6edf3;
+      text-decoration: none;
+      margin-left: 30px;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: #ffd54f; }
+
+    .hero {
+      text-align: center;
+      padding: 90px 40px 70px;
+      background: linear-gradient(160deg, #0a0e1a 0%, #0d1f3c 50%, #1a1200 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(79, 195, 247, 0.08) 0%, rgba(255, 213, 79, 0.05) 50%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero .eyebrow {
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ffd54f;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 16px;
+      line-height: 1.15;
+      position: relative;
+    }
+
+    .hero h1 .blue { color: #4fc3f7; }
+    .hero h1 .gold { color: #ffd54f; }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #8b9ab0;
+      max-width: 580px;
+      margin: 0 auto;
+      line-height: 1.9;
+      position: relative;
+    }
+
+    .filter-strip {
+      background: linear-gradient(90deg, #0d1f3c, #1a1200);
+      border-top: 1px solid #1e2a3a;
+      border-bottom: 1px solid #1e2a3a;
+      padding: 20px 60px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #4a5568;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .filter-strip span { color: #ffd54f; margin: 0 14px; }
+
+    /* APPS */
+    .apps {
+      padding: 80px 60px;
+      background-color: #0a0e1a;
+    }
+
+    .apps h2 {
+      font-size: 1.6rem;
+      color: #ffffff;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .apps .section-sub {
+      color: #8b9ab0;
+      font-size: 0.95rem;
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .app-card {
+      background: linear-gradient(145deg, #0d1525, #111a0a);
+      border: 1px solid #1e2a3a;
+      border-radius: 20px;
+      padding: 44px;
+      max-width: 860px;
+      margin: 0 auto 40px;
+      display: flex;
+      gap: 36px;
+      align-items: flex-start;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #4fc3f7, #ffd54f);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .app-card:hover {
+      transform: translateY(-4px);
+      border-color: #4fc3f7;
+      box-shadow: 0 16px 50px rgba(79, 195, 247, 0.12);
+    }
+
+    .app-card:hover::before { opacity: 1; }
+
+    .app-icon {
+      width: 100px;
+      height: 100px;
+      min-width: 100px;
+      border-radius: 22px;
+      object-fit: cover;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+
+    .app-info { flex: 1; }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .app-header h3 {
+      font-size: 1.4rem;
+      color: #ffffff;
+    }
+
+    .app-tag {
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-weight: 700;
+    }
+
+    .tag-health {
+      background-color: rgba(79, 195, 247, 0.12);
+      color: #4fc3f7;
+      border: 1px solid rgba(79, 195, 247, 0.3);
+    }
+
+    .tag-utility {
+      background-color: rgba(255, 213, 79, 0.12);
+      color: #ffd54f;
+      border: 1px solid rgba(255, 213, 79, 0.3);
+    }
+
+    .app-subtitle {
+      font-size: 0.9rem;
+      color: #ffd54f;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .app-desc {
+      color: #8b9ab0;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .app-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .feature-pill {
+      background-color: rgba(255,255,255,0.04);
+      border: 1px solid #1e2a3a;
+      border-radius: 50px;
+      padding: 5px 14px;
+      font-size: 0.8rem;
+      color: #8b9ab0;
+    }
+
+    .app-footer {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .app-price {
+      font-size: 0.85rem;
+      color: #4a5568;
+    }
+
+    .app-price strong { color: #e6edf3; }
+
+    .app-rating {
+      font-size: 0.85rem;
+      color: #4a5568;
+    }
+
+    .app-rating strong { color: #ffd54f; }
+
+    .btn-appstore {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #4fc3f7, #ffd54f);
+      color: #0a0e1a;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(79, 195, 247, 0.2);
+      margin-left: auto;
+    }
+
+    .btn-appstore:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 213, 79, 0.3);
+    }
+
+    /* CONSULTING */
+    .consulting {
+      padding: 80px 60px;
+      background: linear-gradient(160deg, #0d1f3c 0%, #0a0e1a 100%);
+      text-align: center;
+    }
+
+    .consulting h2 {
+      font-size: 1.6rem;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .consulting .section-sub {
+      color: #8b9ab0;
+      font-size: 0.95rem;
+      margin-bottom: 50px;
+    }
+
+    .consulting-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .consulting-card {
+      background: linear-gradient(145deg, #0d1525, #111a0a);
+      border: 1px solid #1e2a3a;
+      border-radius: 16px;
+      padding: 34px 28px;
+      max-width: 260px;
+      text-align: left;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .consulting-card:hover {
+      transform: translateY(-4px);
+      border-color: #ffd54f;
+    }
+
+    .consulting-card .cc-icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    .consulting-card h4 {
+      color: #ffd54f;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .consulting-card p {
+      color: #8b9ab0;
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    .consulting-note {
+      margin-top: 40px;
+      color: #4a5568;
+      font-size: 0.85rem;
+      font-style: italic;
+    }
+
+    /* CTA */
+    .cta {
+      padding: 80px 60px;
+      background-color: #0a0e1a;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: 2rem;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .cta p {
+      color: #8b9ab0;
+      margin-bottom: 40px;
+      font-size: 1rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.8;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #4fc3f7, #ffd54f);
+      color: #0a0e1a;
+      padding: 16px 38px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px rgba(79, 195, 247, 0.25);
+      margin: 0 8px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(255, 213, 79, 0.3);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: #4fc3f7;
+      padding: 16px 38px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      border: 2px solid #4fc3f7;
+      transition: transform 0.2s, background 0.2s, color 0.2s;
+      margin: 0 8px;
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      background: #4fc3f7;
+      color: #0a0e1a;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background-color: #060810;
+      border-top: 1px solid #1e2a3a;
+      color: #4a5568;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Voges Family LLC</div>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="team.html">Team</a>
+      <a href="bethany.html">Client Relations</a>
+      <a href="aaron.html">The Architect</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <p class="eyebrow">✦ Real Apps. Real Results. ✦</p>
+    <h1>Built From <span class="blue">Scratch.</span><br>Designed to <span class="gold">Perform.</span></h1>
+    <p>Every app in this portfolio was designed, developed, and published by Aaron Voges — solo. No templates, no shortcuts, just clean Swift code solving real problems for real people.</p>
+  </section>
+
+  <div class="filter-strip">
+    iOS Apps on the App Store <span>✦</span> Swift & SwiftUI <span>✦</span> Health & Fitness <span>✦</span> Utilities
+  </div>
+
+  <section class="apps">
+    <h2>Published iOS Applications</h2>
+    <p class="section-sub">Live on the App Store — designed, built, and maintained by Aaron Voges</p>
+
+    <div class="app-card">
+      <img src="pepstash.png" alt="PepStash App Icon" class="app-icon" />
+      <div class="app-info">
+        <div class="app-header">
+          <h3>PepStash</h3>
+          <span class="app-tag tag-health">Health & Fitness</span>
+        </div>
+        <div class="app-subtitle">Peptide Vial Manager & Sharing</div>
+        <p class="app-desc">PepStash takes the guesswork out of managing your peptide supply. Track every vial, log reconstitution dates, and share your stash securely with a partner using CloudKit — all without creating an account. Rated 5.0 stars.</p>
+        <div class="app-features">
+          <span class="feature-pill">Vial Tracking</span>
+          <span class="feature-pill">CloudKit Sharing</span>
+          <span class="feature-pill">Reconstitution Dates</span>
+          <span class="feature-pill">No Account Required</span>
+          <span class="feature-pill">5.0 ⭐ Rating</span>
+        </div>
+        <div class="app-footer">
+          <span class="app-price">Price: <strong>Free</strong></span>
+          <span class="app-rating">Rating: <strong>5.0 ★</strong></span>
+          <a href="https://apps.apple.com/us/app/pepstash/id6760975200" target="_blank" class="btn-appstore">📱 View on App Store</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-card">
+      <img src="peptidecalc.png" alt="PeptideCalc Pro App Icon" class="app-icon" />
+      <div class="app-info">
+        <div class="app-header">
+          <h3>PeptideCalc Pro</h3>
+          <span class="app-tag tag-utility">Utility</span>
+        </div>
+        <div class="app-subtitle">Dosage Calculator & Vial Tracker</div>
+        <p class="app-desc">The essential toolkit for anyone who needs precise peptide calculations. Calculate exact syringe units, determine reconstitution ratios, track multiple vials, and never second-guess your measurements again. Works completely offline with no account required.</p>
+        <div class="app-features">
+          <span class="feature-pill">Dosage Calculator</span>
+          <span class="feature-pill">Reconstitution Calculator</span>
+          <span class="feature-pill">Vial Tracker</span>
+          <span class="feature-pill">Dosing Schedules</span>
+          <span class="feature-pill">20+ Peptide Library</span>
+          <span class="feature-pill">PDF Export</span>
+          <span class="feature-pill">Works Offline</span>
+        </div>
+        <div class="app-footer">
+          <span class="app-price">Price: <strong>$4.99</strong></span>
+          <a href="https://apps.apple.com/us/app/peptidecalc-pro/id6757415669" target="_blank" class="btn-appstore">📱 View on App Store</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-card">
+      <img src="peptrack.png" alt="PepTrack App Icon" class="app-icon" />
+      <div class="app-info">
+        <div class="app-header">
+          <h3>PepTrack</h3>
+          <span class="app-tag tag-utility">Utility</span>
+        </div>
+        <div class="app-subtitle">Body Measurement & Progress Tracker</div>
+        <p class="app-desc">Track your body measurements alongside your peptide journey. Log weight, waist, arm, and thigh circumferences with automatic BMI calculation. Syncs seamlessly with Apple Health to keep all your data in one place with beautiful trend charts.</p>
+        <div class="app-features">
+          <span class="feature-pill">Body Measurements</span>
+          <span class="feature-pill">Auto BMI Calculation</span>
+          <span class="feature-pill">Apple Health Sync</span>
+          <span class="feature-pill">Weight Trend Charts</span>
+          <span class="feature-pill">Imperial & Metric</span>
+          <span class="feature-pill">Progress Reports</span>
+        </div>
+        <div class="app-footer">
+          <span class="app-price">Price: <strong>Free</strong></span>
+          <a href="https://apps.apple.com/us/app/peptrack/id6757627003" target="_blank" class="btn-appstore">📱 View on App Store</a>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="consulting">
+    <h2>IT Consulting Experience</h2>
+    <p class="section-sub">Enterprise-scale projects delivered across major organizations</p>
+    <div class="consulting-grid">
+      <div class="consulting-card">
+        <div class="cc-icon">🖥️</div>
+        <h4>Enterprise Endpoint Management</h4>
+        <p>Architected and managed platforms serving 5,000+ macOS and 26,000+ Windows endpoints across large-scale organizations.</p>
+      </div>
+      <div class="consulting-card">
+        <div class="cc-icon">⚡</div>
+        <h4>Zero-Touch Automation</h4>
+        <p>Engineered zero-touch provisioning workflows that reduced device setup time from hours to minutes using Jamf, Intune, and custom scripting.</p>
+      </div>
+      <div class="consulting-card">
+        <div class="cc-icon">🔐</div>
+        <h4>Zero Trust Security</h4>
+        <p>Implemented enterprise identity and security frameworks including Entra ID, Platform SSO, SCEP certificates, and 802.1X authentication.</p>
+      </div>
+    </div>
+    <p class="consulting-note">* Client names withheld out of respect for confidentiality. References available upon request.</p>
+  </section>
+
+  <section class="cta">
+    <h2>Ready to Build Your App?</h2>
+    <p>You've seen what Aaron can build. Now let's talk about what he can build for you.</p>
+    <a href="index.html#contact" class="btn">Start the Conversation</a>
+    <a href="aaron.html" class="btn-outline">Meet the Architect</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Voges Family LLC. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

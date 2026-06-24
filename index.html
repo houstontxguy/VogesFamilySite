@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voges Family LLC</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #0a0e1a;
+      color: #e6edf3;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background-color: rgba(10, 14, 26, 0.95);
+      border-bottom: 1px solid #1e2a3a;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #4fc3f7, #ffd54f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: #e6edf3;
+      text-decoration: none;
+      margin-left: 30px;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: #ffd54f; }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 130px 40px 110px;
+      background: linear-gradient(160deg, #0a0e1a 0%, #0d1f3c 50%, #1a1200 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(79, 195, 247, 0.08) 0%, rgba(255, 213, 79, 0.05) 50%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero .eyebrow {
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ffd54f;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: 3.4rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 10px;
+      line-height: 1.15;
+      position: relative;
+    }
+
+    .hero h1 .blue { color: #4fc3f7; }
+    .hero h1 .gold { color: #ffd54f; }
+
+    .hero .subheadline {
+      font-size: 1.3rem;
+      color: #ffd54f;
+      font-weight: 600;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #8b9ab0;
+      max-width: 640px;
+      margin: 0 auto 50px;
+      line-height: 1.9;
+      position: relative;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #4fc3f7, #ffd54f);
+      color: #0a0e1a;
+      padding: 16px 38px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px rgba(79, 195, 247, 0.25);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(255, 213, 79, 0.3);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: #4fc3f7;
+      padding: 16px 38px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      border: 2px solid #4fc3f7;
+      transition: transform 0.2s, background 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      background: #4fc3f7;
+      color: #0a0e1a;
+    }
+
+    /* PROMISE STRIP */
+    .promise-strip {
+      background: linear-gradient(90deg, #0d1f3c, #1a1200);
+      border-top: 1px solid #1e2a3a;
+      border-bottom: 1px solid #1e2a3a;
+      padding: 28px 60px;
+      text-align: center;
+    }
+
+    .promise-strip p {
+      font-size: 1.1rem;
+      color: #e6edf3;
+      font-style: italic;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .promise-strip p span {
+      color: #ffd54f;
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    /* TAGLINE STRIP */
+    .tagline-strip {
+      background-color: #060810;
+      padding: 14px 60px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #4a5568;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .tagline-strip span { color: #ffd54f; margin: 0 14px; }
+
+    /* SERVICES */
+    .services {
+      padding: 90px 60px;
+      background-color: #0a0e1a;
+      text-align: center;
+    }
+
+    .services h2 {
+      font-size: 2.2rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .services .subtitle {
+      color: #8b9ab0;
+      margin-bottom: 60px;
+      font-size: 1rem;
+      letter-spacing: 1px;
+    }
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #0d1525, #111a0a);
+      border: 1px solid #1e2a3a;
+      border-radius: 16px;
+      padding: 44px 34px;
+      max-width: 340px;
+      text-align: left;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #4fc3f7, #ffd54f);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #4fc3f7;
+      box-shadow: 0 12px 40px rgba(79, 195, 247, 0.12);
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .card .icon { font-size: 2.8rem; margin-bottom: 22px; }
+
+    .card h3 {
+      font-size: 1.25rem;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .card p {
+      color: #8b9ab0;
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    /* PORTFOLIO PREVIEW */
+    .portfolio-preview {
+      padding: 90px 60px;
+      background: linear-gradient(160deg, #0a0e1a 0%, #0d1f3c 100%);
+      text-align: center;
+    }
+
+    .portfolio-preview h2 {
+      font-size: 2.2rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .portfolio-preview .subtitle {
+      color: #8b9ab0;
+      margin-bottom: 60px;
+      font-size: 1rem;
+    }
+
+    .app-previews {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 50px;
+    }
+
+    .app-preview-card {
+      background: linear-gradient(145deg, #0d1525, #111a0a);
+      border: 1px solid #1e2a3a;
+      border-radius: 16px;
+      padding: 30px 24px;
+      width: 220px;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+    }
+
+    .app-preview-card:hover {
+      transform: translateY(-6px);
+      border-color: #4fc3f7;
+      box-shadow: 0 12px 40px rgba(79, 195, 247, 0.15);
+    }
+
+    .app-preview-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 18px;
+      margin: 0 auto 16px;
+      object-fit: cover;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      display: block;
+    }
+
+    .app-preview-card h4 {
+      color: #ffffff;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .app-preview-card p {
+      color: #8b9ab0;
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+
+    .app-preview-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 50px;
+      font-weight: 700;
+      margin-top: 10px;
+      background-color: rgba(79, 195, 247, 0.12);
+      color: #4fc3f7;
+      border: 1px solid rgba(79, 195, 247, 0.3);
+    }
+
+    /* MEET THE TEAM PREVIEW */
+    .meet-preview {
+      padding: 90px 60px;
+      background-color: #0a0e1a;
+      text-align: center;
+    }
+
+    .meet-preview h2 {
+      font-size: 2.2rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .meet-preview .subtitle {
+      color: #8b9ab0;
+      margin-bottom: 60px;
+      font-size: 1rem;
+    }
+
+    .team-cards {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-bottom: 50px;
+    }
+
+    .team-card {
+      background: linear-gradient(145deg, #0d1525, #111a0a);
+      border: 1px solid #1e2a3a;
+      border-radius: 20px;
+      padding: 40px 30px;
+      width: 280px;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .team-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #4fc3f7, #ffd54f);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .team-card:hover {
+      transform: translateY(-6px);
+      border-color: #4fc3f7;
+      box-shadow: 0 12px 40px rgba(79, 195, 247, 0.15);
+    }
+
+    .team-card:hover::before { opacity: 1; }
+
+    .team-photo-ring {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #4fc3f7, #ffd54f, #4fc3f7);
+      background-size: 200% 200%;
+      animation: spinGradient 3s linear infinite;
+      box-shadow: 0 0 24px rgba(79, 195, 247, 0.25);
+      margin: 0 auto 20px;
+    }
+
+    @keyframes spinGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .team-photo-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .team-card-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      background-color: rgba(255, 213, 79, 0.1);
+      color: #ffd54f;
+      border: 1px solid rgba(255, 213, 79, 0.3);
+    }
+
+    .team-card h4 {
+      color: #ffffff;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .team-card .team-title {
+      color: #4fc3f7;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .team-card p {
+      color: #8b9ab0;
+      font-size: 0.85rem;
+      line-height: 1.7;
+    }
+
+    /* WHY US */
+    .why {
+      padding: 90px 60px;
+      background: linear-gradient(160deg, #0d1f3c 0%, #0a0e1a 100%);
+      text-align: center;
+    }
+
+    .why h2 {
+      font-size: 2.2rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .why .subtitle {
+      color: #8b9ab0;
+      margin-bottom: 60px;
+      font-size: 1rem;
+    }
+
+    .why-grid {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .why-item {
+      background-color: rgba(255,255,255,0.03);
+      border: 1px solid #1e2a3a;
+      border-radius: 12px;
+      padding: 28px 24px;
+      max-width: 260px;
+      text-align: center;
+    }
+
+    .why-item .wi { font-size: 2rem; margin-bottom: 14px; }
+
+    .why-item h4 {
+      color: #ffd54f;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .why-item p {
+      color: #8b9ab0;
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    /* CONTACT */
+    .contact {
+      padding: 90px 60px;
+      text-align: center;
+      background-color: #0a0e1a;
+    }
+
+    .contact h2 {
+      font-size: 2.2rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .contact .contact-intro {
+      color: #8b9ab0;
+      margin-bottom: 40px;
+      font-size: 1rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.8;
+    }
+
+    .contact-box {
+      background: linear-gradient(145deg, #0d1525, #111a0a);
+      border: 1px solid #1e2a3a;
+      border-radius: 16px;
+      padding: 48px;
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: left;
+      box-shadow: 0 8px 40px rgba(79, 195, 247, 0.08);
+    }
+
+    .contact-box .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #1e2a3a;
+    }
+
+    .contact-box .contact-row:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .contact-box .ci { font-size: 1.6rem; }
+
+    .contact-box .contact-text {
+      font-size: 0.95rem;
+      color: #8b9ab0;
+    }
+
+    .contact-box .contact-text strong {
+      display: block;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .contact-box a {
+      color: #4fc3f7;
+      text-decoration: none;
+    }
+
+    .contact-box a:hover {
+      color: #ffd54f;
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background-color: #060810;
+      border-top: 1px solid #1e2a3a;
+      color: #4a5568;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Voges Family LLC</div>
+    <div>
+      <a href="#services">Services</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="team.html">Team</a>
+      <a href="bethany.html">Client Relations</a>
+      <a href="aaron.html">The Architect</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <p class="eyebrow">✦ iOS Development &amp; IT Consulting ✦</p>
+    <h1>Great Ideas Deserve<br><span class="blue">Great Technology.</span><br><span class="gold">Let's Build Yours.</span></h1>
+    <p class="subheadline">You don't have to figure it out alone.</p>
+    <p>Whether you have a vision for a custom app or need a technology strategy that actually makes sense for your business — we turn complexity into clarity and ideas into results.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn">Start the Conversation</a>
+      <a href="#services" class="btn-outline">See What We Do</a>
+    </div>
+  </section>
+
+  <div class="promise-strip">
+    <p>"We don't just build technology — we build <span>confidence</span>. From your first question to your final launch, we're with you every step of the way."</p>
+  </div>
+
+  <div class="tagline-strip">
+    iOS Development <span>✦</span> IT Consulting <span>✦</span> Katy, Texas <span>✦</span> Serving Clients Nationwide
+  </div>
+
+  <section class="services" id="services">
+    <h2>What We Do</h2>
+    <p class="subtitle">Two focused services. One trusted partner.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">📱</div>
+        <h3>Custom iOS Development</h3>
+        <p>Need an iPhone or iPad app built from scratch? We design and develop custom iOS applications tailored to your exact workflow, your customers, and your goals. No templates. No shortcuts. Just solutions that work.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🖥️</div>
+        <h3>IT Consulting</h3>
+        <p>Strategic technology guidance for organizations that need a trusted expert. From infrastructure planning to process improvement, we help you make smarter technology decisions — with confidence and clarity.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="portfolio-preview" id="portfolio">
+    <h2>Featured Work</h2>
+    <p class="subtitle">Real apps. Live on the App Store. Built by Aaron — solo.</p>
+    <div class="app-previews">
+      <a href="portfolio.html" class="app-preview-card">
+        <img src="pepstash.png" alt="PepStash" class="app-preview-icon" />
+        <h4>PepStash</h4>
+        <p>Peptide vial manager with CloudKit sharing</p>
+        <span class="app-preview-tag">Health & Fitness</span>
+      </a>
+      <a href="portfolio.html" class="app-preview-card">
+        <img src="peptidecalc.png" alt="PeptideCalc Pro" class="app-preview-icon" />
+        <h4>PeptideCalc Pro</h4>
+        <p>Dosage calculator & vial tracker</p>
+        <span class="app-preview-tag">Utility</span>
+      </a>
+      <a href="portfolio.html" class="app-preview-card">
+        <img src="peptrack.png" alt="PepTrack" class="app-preview-icon" />
+        <h4>PepTrack</h4>
+        <p>Body measurement & progress tracker</p>
+        <span class="app-preview-tag">Utility</span>
+      </a>
+    </div>
+    <a href="portfolio.html" class="btn">View Full Portfolio</a>
+  </section>
+
+  <section class="meet-preview" id="meet">
+    <h2>Meet the Team</h2>
+    <p class="subtitle">Real people. Personal attention. Every single time.</p>
+    <div class="team-cards">
+      <a href="bethany.html" class="team-card">
+        <div class="team-photo-ring">
+          <img src="bethany.jpg" alt="Bethany Voges" />
+        </div>
+        <div class="team-card-badge">Client Relations</div>
+        <h4>Bethany Voges</h4>
+        <div class="team-title">Co-Founder & Operations Manager</div>
+        <p>Your first point of contact. 20+ years of operational leadership. Every inquiry handled personally.</p>
+      </a>
+      <a href="aaron.html" class="team-card">
+        <div class="team-photo-ring">
+          <img src="aaron.png" alt="Aaron Voges" />
+        </div>
+        <div class="team-card-badge">The Architect</div>
+        <h4>Aaron Voges</h4>
+        <div class="team-title">Lead Consultant & iOS Developer</div>
+        <p>25+ years of enterprise IT. Custom iOS apps built with Swift. Problems solved elegantly.</p>
+      </a>
+    </div>
+    <a href="team.html" class="btn-outline">Meet the Whole Family</a>
+  </section>
+
+  <section class="why" id="why">
+    <h2>Why Voges Family LLC?</h2>
+    <p class="subtitle">Enterprise expertise. Personal commitment. Real results.</p>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="wi">🏆</div>
+        <h4>25+ Years Experience</h4>
+        <p>Deep roots in enterprise IT and technology leadership across major organizations.</p>
+      </div>
+      <div class="why-item">
+        <div class="wi">🤝</div>
+        <h4>Personal Attention</h4>
+        <p>You work directly with us — no handoffs to junior staff or offshore teams.</p>
+      </div>
+      <div class="why-item">
+        <div class="wi">⚡</div>
+        <h4>Results Focused</h4>
+        <p>We build what you need, not what sounds impressive. Practical solutions that deliver every time.</p>
+      </div>
+      <div class="why-item">
+        <div class="wi">⚜️</div>
+        <h4>Eagle Scout Values</h4>
+        <p>Integrity, preparation, and service aren't just words — they're how we run our business every day.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Ready to Build Something Great?</h2>
+    <p class="contact-intro">You don't need to have all the answers before reaching out. That's what we're here for. Send us a message and let's figure it out together.</p>
+    <div class="contact-box">
+      <div class="contact-row">
+        <div class="ci">📧</div>
+        <div class="contact-text">
+          <strong>Email Us</strong>
+          <a href="mailto:management@vogesfamily.org">management@vogesfamily.org</a>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="ci">📍</div>
+        <div class="contact-text">
+          <strong>Location</strong>
+          Katy, Texas — serving clients nationwide
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="ci">⏱️</div>
+        <div class="contact-text">
+          <strong>Response Time</strong>
+          All inquiries answered personally within 24 hours
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Voges Family LLC. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

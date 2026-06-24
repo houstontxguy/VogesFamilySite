@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Meet the Architect | Voges Family LLC</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #0a0e1a;
+      color: #e6edf3;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background-color: rgba(10, 14, 26, 0.95);
+      border-bottom: 1px solid #1e2a3a;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #4fc3f7, #ffd54f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: #e6edf3;
+      text-decoration: none;
+      margin-left: 30px;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: #ffd54f; }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 80px 40px 60px;
+      background: linear-gradient(160deg, #0a0e1a 0%, #0d1f3c 50%, #1a1200 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(79, 195, 247, 0.08) 0%, rgba(255, 213, 79, 0.05) 50%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero .eyebrow {
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ffd54f;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .photo-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 40px;
+    }
+
+    .photo-ring {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #4fc3f7, #ffd54f, #4fc3f7);
+      background-size: 200% 200%;
+      animation: spinGradient 3s linear infinite;
+      display: inline-block;
+      box-shadow: 0 0 40px rgba(79, 195, 247, 0.3), 0 0 80px rgba(255, 213, 79, 0.15);
+    }
+
+    @keyframes spinGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .photo-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: linear-gradient(135deg, #4fc3f7, #ffd54f);
+      color: #0a0e1a;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 50px;
+      box-shadow: 0 2px 12px rgba(79, 195, 247, 0.4);
+      animation: fadeSlideIn 1s ease 0.5s both;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 10px;
+      animation: fadeSlideIn 1s ease 0.2s both;
+    }
+
+    .hero h1 .blue { color: #4fc3f7; }
+
+    .title-tag {
+      display: inline-block;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffd54f;
+      border: 1px solid #ffd54f44;
+      padding: 6px 18px;
+      border-radius: 50px;
+      margin-bottom: 30px;
+      animation: fadeSlideIn 1s ease 0.4s both;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #8b9ab0;
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.9;
+      animation: fadeSlideIn 1s ease 0.6s both;
+    }
+
+    /* STATS STRIP */
+    .stats-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+      background: linear-gradient(90deg, #0d1f3c, #1a1200);
+      border-top: 1px solid #1e2a3a;
+      border-bottom: 1px solid #1e2a3a;
+      padding: 40px 60px;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 0 40px;
+      border-right: 1px solid #1e2a3a;
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat .number {
+      font-size: 2.4rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #4fc3f7, #ffd54f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+
+    .stat .label {
+      font-size: 0.8rem;
+      color: #8b9ab0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    /* SKILLS */
+    .skills {
+      padding: 80px 60px;
+      background-color: #0a0e1a;
+      text-align: center;
+    }
+
+    .skills h2 {
+      font-size: 2rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .skills .subtitle {
+      color: #8b9ab0;
+      margin-bottom: 50px;
+      font-size: 1rem;
+    }
+
+    .skill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .skill-card {
+      background: linear-gradient(145deg, #0d1525, #111a0a);
+      border: 1px solid #1e2a3a;
+      border-radius: 12px;
+      padding: 28px 24px;
+      width: 260px;
+      text-align: left;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      border-color: #4fc3f7;
+    }
+
+    .skill-card .sk-icon {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    .skill-card h4 {
+      color: #ffd54f;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .skill-card p {
+      color: #8b9ab0;
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    /* CERTIFICATIONS */
+    .certs {
+      padding: 80px 60px;
+      background: linear-gradient(160deg, #0d1f3c 0%, #0a0e1a 100%);
+      text-align: center;
+    }
+
+    .certs h2 {
+      font-size: 2rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .certs .subtitle {
+      color: #8b9ab0;
+      margin-bottom: 50px;
+      font-size: 1rem;
+    }
+
+    .cert-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .cert-badge {
+      background-color: rgba(255,255,255,0.03);
+      border: 1px solid #1e2a3a;
+      border-radius: 50px;
+      padding: 10px 22px;
+      font-size: 0.88rem;
+      color: #e6edf3;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .cert-badge:hover {
+      border-color: #ffd54f;
+      color: #ffd54f;
+    }
+
+    /* COMMUNITY */
+    .community {
+      padding: 80px 60px;
+      background-color: #0a0e1a;
+      text-align: center;
+    }
+
+    .community h2 {
+      font-size: 2rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .community .subtitle {
+      color: #8b9ab0;
+      margin-bottom: 50px;
+      font-size: 1rem;
+    }
+
+    .community-card {
+      background: linear-gradient(145deg, #0d1525, #111a0a);
+      border: 1px solid #1e2a3a;
+      border-radius: 16px;
+      padding: 44px;
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: left;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .community-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #4fc3f7, #ffd54f);
+    }
+
+    .community-card:hover {
+      border-color: #4fc3f7;
+      box-shadow: 0 12px 40px rgba(79, 195, 247, 0.12);
+    }
+
+    .community-card .cc-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .community-card h3 {
+      color: #ffffff;
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .community-card .cc-title {
+      color: #ffd54f;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .community-card p {
+      color: #8b9ab0;
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    /* CTA */
+    .cta {
+      padding: 80px 60px;
+      background: linear-gradient(160deg, #0d1f3c 0%, #1a1200 100%);
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: 2rem;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .cta p {
+      color: #8b9ab0;
+      margin-bottom: 40px;
+      font-size: 1rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.8;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #4fc3f7, #ffd54f);
+      color: #0a0e1a;
+      padding: 16px 38px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px rgba(79, 195, 247, 0.25);
+      margin: 0 8px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(255, 213, 79, 0.3);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: #4fc3f7;
+      padding: 16px 38px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      border: 2px solid #4fc3f7;
+      transition: transform 0.2s, background 0.2s, color 0.2s;
+      margin: 0 8px;
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      background: #4fc3f7;
+      color: #0a0e1a;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background-color: #060810;
+      border-top: 1px solid #1e2a3a;
+      color: #4a5568;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Voges Family LLC</div>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="team.html">Team</a>
+      <a href="bethany.html">Client Relations</a>
+      <a href="aaron.html">The Architect</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="eyebrow">✦ Meet the Architect ✦</p>
+
+    <div class="photo-wrapper">
+      <div class="photo-ring">
+        <img src="aaron.png" alt="Aaron Voges" />
+      </div>
+      <div class="badge">The Architect</div>
+    </div>
+
+    <h1>Aaron <span class="blue">Voges</span></h1>
+    <div class="title-tag">Lead Consultant & iOS Developer</div>
+    <p>Aaron Voges brings 25+ years of enterprise IT leadership and a passion for building technology that actually works. From managing thousands of devices for major organizations to crafting custom iOS apps from scratch, Aaron turns complex problems into elegant solutions — and makes it look easy. When he's not architecting enterprise systems or writing Swift code, you'll find him in the woods leading the next generation of scouts as a dedicated Scoutmaster — because great leadership doesn't stop at the keyboard.</p>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stat">
+      <span class="number">25+</span>
+      <span class="label">Years Experience</span>
+    </div>
+    <div class="stat">
+      <span class="number">5K+</span>
+      <span class="label">Devices Managed</span>
+    </div>
+    <div class="stat">
+      <span class="number">100+</span>
+      <span class="label">Automations Built</span>
+    </div>
+    <div class="stat">
+      <span class="number">100+</span>
+      <span class="label">Scouts Led</span>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <section class="skills">
+    <h2>What Aaron Brings to the Table</h2>
+    <p class="subtitle">Enterprise depth. Startup agility. Real results.</p>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <div class="sk-icon">📱</div>
+        <h4>iOS Development</h4>
+        <p>Custom iPhone and iPad apps built with Swift and SwiftUI. From concept to App Store — no shortcuts.</p>
+      </div>
+      <div class="skill-card">
+        <div class="sk-icon">🤖</div>
+        <h4>Automation & Scripting</h4>
+        <p>Bash, Python, and PowerShell solutions that eliminate manual work and cut provisioning time from hours to minutes.</p>
+      </div>
+      <div class="skill-card">
+        <div class="sk-icon">🏗️</div>
+        <h4>Enterprise Architecture</h4>
+        <p>Zero-touch deployment, endpoint management, and infrastructure design at scale for thousands of users.</p>
+      </div>
+      <div class="skill-card">
+        <div class="sk-icon">🔐</div>
+        <h4>Identity & Security</h4>
+        <p>Zero Trust architecture, secure authentication, and enterprise identity management across platforms.</p>
+      </div>
+      <div class="skill-card">
+        <div class="sk-icon">🧠</div>
+        <h4>AI & ML Research</h4>
+        <p>Actively researching and applying AI and machine learning to solve real automation challenges.</p>
+      </div>
+      <div class="skill-card">
+        <div class="sk-icon">🖥️</div>
+        <h4>IT Consulting</h4>
+        <p>Strategic technology guidance that helps organizations make smarter decisions with confidence and clarity.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="certs">
+    <h2>Certifications</h2>
+    <p class="subtitle">Credentialed across the platforms that matter most.</p>
+    <div class="cert-list">
+      <div class="cert-badge">🏅 Jamf Certified Expert</div>
+      <div class="cert-badge">🏅 Microsoft Certified IT Professional</div>
+      <div class="cert-badge">🏅 Apple Certified Technical Coordinator</div>
+      <div class="cert-badge">🏅 Cisco Certified Network Associate</div>
+      <div class="cert-badge">🏅 F5 BIG-IP Certified</div>
+      <div class="cert-badge">🏅 ITIL v3 Foundation</div>
+      <div class="cert-badge">🎓 MS Information Technology Management</div>
+      <div class="cert-badge">🎓 BA Organizational Leadership</div>
+      <div class="cert-badge">⚜️ Eagle Scout — BSA</div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section class="community">
+    <h2>Beyond the Keyboard</h2>
+    <p class="subtitle">Leadership is a way of life — not just a job title.</p>
+    <div class="community-card">
+      <div class="cc-icon">⚜️</div>
+      <h3>Scoutmaster, BSA Troop 584</h3>
+      <div class="cc-title">Katy, Texas — Community Volunteer</div>
+      <p>Aaron has dedicated years of service to Boys Scouts of America, leading a 100+ member troop in Katy, Texas. As Scoutmaster, he coordinates adult volunteers, designs youth leadership programs, and mentors the next generation in character development, outdoor skills, and community service. The same values that guide his troop — integrity, preparation, and service — are the foundation of everything he builds professionally.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Ready to Work with Aaron?</h2>
+    <p>Whether you need a custom iOS app or strategic IT guidance, Aaron is ready to help you build something great.</p>
+    <a href="index.html#contact" class="btn">Start the Conversation</a>
+    <a href="portfolio.html" class="btn-outline">See the Portfolio</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Voges Family LLC. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
